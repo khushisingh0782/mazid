@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Bubbbu — Vintage Scrapbook",
+  "description": "A handcrafted vintage romantic scrapbook birthday website for Bubbbu, featuring an interactive gift box, polaroid memories, and an animated birthday letter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

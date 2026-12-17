@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "Lora", Georgia, serif;
+    --font-hand: "Caveat", cursive;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+/* Authentic woven red gingham background */
+.bg-gingham-red {
+  background-color: #faf3eb;
+  background-image:
+    linear-gradient(90deg, rgba(168, 36, 43, 0.22) 50%, transparent 50%),
+    linear-gradient(rgba(168, 36, 43, 0.22) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(168, 36, 43, 0.14) 50%, transparent 50%),
+    linear-gradient(rgba(168, 36, 43, 0.14) 50%, transparent 50%);
+  background-size: 48px 48px;
+}
+
+.bg-gingham-bold {
+  background-color: #faf1e8;
+  background-image:
+    linear-gradient(90deg, rgba(165, 32, 39, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(165, 32, 39, 0.42) 50%, transparent 50%);
+  background-size: 44px 44px;
+}
+
+.bg-gingham-pink {
+  background-color: #fdf6f6;
+  background-image:
+    linear-gradient(90deg, rgba(232, 165, 174, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(232, 165, 174, 0.28) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+/* Subtle vintage paper grain */
+.bg-paper-cream {
+  background-color: #faf3eb;
+  background-image:
+    radial-gradient(rgba(139, 30, 36, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(196, 150, 120, 0.06) 1px, transparent 0);
+  background-size: 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Scalloped lace edge effect */
+.lace-scallop-top {
+  background-image: radial-gradient(circle at 12px 12px, #fffdf9 10px, transparent 10.5px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+
+/* Washi tape translucent strip */
+.washi-tape {
+  background: linear-gradient(
+    135deg,
+    rgba(232, 180, 188, 0.72) 0%,
+    rgba(246, 221, 224, 0.85) 50%,
+    rgba(232, 180, 188, 0.72) 100%
+  );
+  box-shadow: 0 1px 3px rgba(59, 13, 17, 0.12);
+}
+
+.washi-tape-gingham {
+  background-color: rgba(250, 243, 235, 0.82);
+  background-image:
+    linear-gradient(90deg, rgba(168, 36, 43, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(168, 36, 43, 0.35) 50%, transparent 50%);
+  background-size: 12px 12px;
+  box-shadow: 0 1px 3px rgba(59, 13, 17, 0.14);
+}
+
+/* Floating hearts animation */
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.95);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-45vh) translateX(14px) rotate(8deg) scale(1.05);
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(-10px) rotate(-8deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+
+@keyframes giftWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-2.5deg) scale(1.02);
+  }
+  40% {
+    transform: rotate(2.5deg) scale(1.03);
+  }
+  60% {
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+  80% {
+    transform: rotate(1.5deg) scale(1.01);
+  }
+}
+
+@keyframes popBurst {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -120px)) scale(1.1) rotate(var(--rot, 25deg));
+    opacity: 0;
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-48px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeart var(--dur, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 4.2s ease-in-out infinite;
+}
+
+.animate-gift-wiggle:hover {
+  animation: giftWiggle 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-pop-burst {
+  animation: popBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Envelope Perspective */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-heart,
+  .animate-gentle-bob,
+  .animate-gift-wiggle:hover,
+  .animate-pop-burst,
+  .animate-heart-pop {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
